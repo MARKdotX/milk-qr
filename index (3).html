@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#176b4b">
+  <title>Pragati Milk | Freshness You Can Trust</title>
+  <style>
+    :root {
+      --green: #176b4b;
+      --green-dark: #104b36;
+      --mint: #eaf5ee;
+      --cream: #fbfaf5;
+      --ink: #1d2b24;
+      --muted: #68766e;
+      --line: #dce7df;
+      --gold: #e8b84d;
+      --white: #fff;
+      --shadow: 0 18px 55px rgba(24, 65, 45, .10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: var(--ink); background: var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topbar { background: var(--green-dark); color: #e9f5ed; font-size: .82rem; }
+    .topbar-inner, .nav-inner, .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    .topbar-inner { display:flex; justify-content:space-between; gap:16px; padding:9px 0; }
+    header { background: rgba(255,255,255,.92); border-bottom: 1px solid var(--line); }
+    .nav-inner { display:flex; align-items:center; justify-content:space-between; min-height:76px; gap:20px; }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; letter-spacing:-.04em; font-size:1.45rem; }
+    .brand-mark { width:42px; height:42px; border-radius:14px; display:grid; place-items:center; background:var(--mint); color:var(--green); font-size:1.45rem; }
+    .brand small { display:block; color:var(--muted); font-size:.65rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; margin-top:-4px; }
+    nav { display:flex; align-items:center; gap:27px; color:#526158; font-size:.92rem; font-weight:650; }
+    nav a:hover { color:var(--green); }
+    .nav-cta { background:var(--green); color:white; padding:11px 17px; border-radius:999px; }
+    .hero { background: radial-gradient(circle at 80% 15%, #d7eddd 0, transparent 28%), linear-gradient(120deg,#f2f8f1,#fbfaf5 65%); overflow:hidden; }
+    .hero-grid { display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center; padding:76px 0 70px; }
+    .eyebrow { display:inline-flex; gap:8px; align-items:center; color:var(--green); font-weight:800; font-size:.78rem; text-transform:uppercase; letter-spacing:.14em; }
+    .eyebrow:before { content:""; width:24px; height:2px; background:var(--gold); }
+    h1 { font-size:clamp(2.6rem,5.6vw,4.8rem); line-height:1.02; letter-spacing:-.065em; margin:18px 0; max-width:650px; }
+    h1 span { color:var(--green); }
+    .hero p { max-width:520px; color:var(--muted); font-size:1.08rem; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:27px; }
+    .btn { border:0; display:inline-flex; align-items:center; justify-content:center; padding:13px 20px; border-radius:999px; font-weight:750; cursor:pointer; font-size:.92rem; }
+    .btn-primary { background:var(--green); color:white; box-shadow:0 8px 20px rgba(23,107,75,.18); }
+    .btn-light { border:1px solid var(--line); color:var(--green-dark); background:white; }
+    .milk-visual { min-height:370px; position:relative; display:grid; place-items:center; }
+    .orb { width:min(350px,80vw); aspect-ratio:1; border-radius:50%; background:linear-gradient(145deg,#fff,#e1f1e5); box-shadow:inset 0 0 0 1px #fff, 0 30px 70px rgba(38,91,59,.12); display:grid; place-items:center; position:relative; }
+    .bottle { width:142px; height:260px; background:linear-gradient(90deg,#e8f2e9,#fff 28%,#f7fbf7 72%,#dcebe0); border:2px solid white; border-radius:32px 32px 24px 24px; box-shadow:0 22px 35px rgba(28,72,47,.18); position:relative; transform:rotate(-7deg); }
+    .bottle:before { content:""; position:absolute; width:64px; height:42px; top:-33px; left:37px; border-radius:10px 10px 3px 3px; background:var(--green); box-shadow:inset 0 5px 0 rgba(255,255,255,.15); }
+    .bottle:after { content:""; position:absolute; width:96px; height:112px; left:21px; top:86px; border-radius:14px; background:var(--green); }
+    .bottle-label { position:absolute; z-index:1; top:103px; left:0; width:100%; text-align:center; color:white; }
+    .bottle-label strong { display:block; font-size:1.35rem; letter-spacing:-.05em; }
+    .bottle-label small { font-size:.55rem; letter-spacing:.16em; }
+    .floating { position:absolute; background:white; border:1px solid var(--line); box-shadow:var(--shadow); border-radius:16px; padding:12px 15px; font-size:.82rem; font-weight:750; }
+    .floating span { display:block; color:var(--muted); font-size:.7rem; font-weight:550; }
+    .float-one { top:48px; left:0; }.float-two { right:-4px; bottom:50px; }
+    .trust-strip { background:white; border-block:1px solid var(--line); }
+    .trust-grid { display:grid; grid-template-columns:repeat(4,1fr); padding:20px 0; gap:18px; }
+    .trust-item { display:flex; align-items:center; gap:11px; color:#506057; font-size:.86rem; font-weight:650; }
+    .trust-icon { width:38px; height:38px; border-radius:12px; display:grid; place-items:center; background:var(--mint); font-size:1.1rem; }
+    section.content { padding:76px 0; }
+    .section-head { text-align:center; max-width:650px; margin:0 auto 34px; }
+    .section-head h2 { font-size:clamp(1.9rem,3.5vw,2.8rem); letter-spacing:-.05em; margin:10px 0; }
+    .section-head p { color:var(--muted); margin:0; }
+    .product-layout { display:grid; grid-template-columns:.8fr 1.2fr; gap:24px; align-items:stretch; }
+    .product-card { background:var(--green); color:white; border-radius:25px; padding:30px; min-height:100%; position:relative; overflow:hidden; }
+    .product-card:after { content:""; position:absolute; width:230px; height:230px; border:1px solid rgba(255,255,255,.15); border-radius:50%; right:-95px; bottom:-100px; box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 50px rgba(255,255,255,.025); }
+    .product-card .tag { display:inline-block; padding:6px 10px; border-radius:999px; background:rgba(255,255,255,.14); font-size:.72rem; font-weight:750; letter-spacing:.08em; text-transform:uppercase; }
+    .product-card h3 { font-size:2.2rem; letter-spacing:-.05em; margin:20px 0 4px; }
+    .product-card p { color:#d6eadc; margin:0; }
+    .price { margin:26px 0 4px; font-size:2.5rem; font-weight:850; letter-spacing:-.05em; }
+    .price small { font-size:.82rem; font-weight:550; letter-spacing:0; color:#d6eadc; }
+    .product-note { margin-top:24px; padding-top:20px; border-top:1px solid rgba(255,255,255,.2); color:#d6eadc; font-size:.84rem; }
+    .details-card { background:white; border:1px solid var(--line); border-radius:25px; padding:28px; box-shadow:var(--shadow); }
+    .details-top { display:flex; justify-content:space-between; gap:12px; align-items:center; margin-bottom:20px; }
+    .details-top h3 { margin:0; font-size:1.2rem; letter-spacing:-.03em; }
+    .sample-label { background:#fff5dd; color:#856019; border-radius:999px; padding:6px 10px; font-size:.68rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; }
+    .details-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:0 24px; }
+    .detail { padding:13px 0; border-bottom:1px solid #edf1ed; }
+    .detail label { display:block; color:var(--muted); font-size:.74rem; margin-bottom:4px; }
+    .detail strong { font-size:.94rem; overflow-wrap:anywhere; }
+    .detail.full { grid-column:1/-1; }
+    .trace-note { margin-top:20px; padding:13px 15px; background:var(--mint); border-radius:13px; color:#315b43; font-size:.8rem; }
+    .features { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:28px; }
+    .feature { background:white; border:1px solid var(--line); border-radius:18px; padding:22px; }
+    .feature-icon { font-size:1.5rem; }
+    .feature h3 { font-size:1rem; margin:12px 0 5px; }
+    .feature p { font-size:.85rem; color:var(--muted); margin:0; }
+    .how { background:#f0f6f0; }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; counter-reset:step; }
+    .step { background:white; border-radius:18px; padding:24px; border:1px solid var(--line); }
+    .step b { display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:var(--mint); color:var(--green); margin-bottom:14px; }
+    .step h3 { margin:0 0 6px; font-size:1rem; }.step p { margin:0; color:var(--muted); font-size:.86rem; }
+    .disclaimer { color:var(--muted); font-size:.78rem; text-align:center; margin-top:25px; }
+    footer { background:#103d2c; color:#d7e9dc; padding:34px 0; }
+    .footer-inner { display:flex; justify-content:space-between; gap:20px; align-items:center; }
+    footer p { margin:4px 0 0; font-size:.8rem; color:#b6d0bf; }
+    footer a { font-size:.84rem; color:white; }
+    @media(max-width:800px) {
+      nav { gap:14px; } nav a:not(.nav-cta) { display:none; }
+      .hero-grid,.product-layout { grid-template-columns:1fr; }
+      .hero-grid { padding:55px 0 35px; gap:10px; }
+      .milk-visual { min-height:330px; }
+      .trust-grid { grid-template-columns:repeat(2,1fr); }
+      .features,.steps { grid-template-columns:1fr; }
+    }
+    @media(max-width:520px) {
+      .topbar-inner { font-size:.72rem; }
+      .container,.topbar-inner,.nav-inner { width:min(100% - 28px,1120px); }
+      .nav-inner { min-height:66px; }
+      .nav-cta { padding:9px 13px; font-size:.8rem; }
+      .trust-grid { gap:14px 8px; }
+      .trust-item { font-size:.76rem; }
+      section.content { padding:56px 0; }
+      .details-card,.product-card { padding:22px; }
+      .details-grid { gap:0 14px; }
+      .detail strong { font-size:.84rem; }
+      .footer-inner { align-items:flex-start; flex-direction:column; }
+      .float-one { left:-4px; }.float-two { right:-4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>🌿 Quality dairy, handled with care</span>
+      <span>Freshness • Traceability • Trust</span>
+    </div>
+  </div>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#" aria-label="Pragati home">
+        <span class="brand-mark">🥛</span>
+        <span>pragati<small>pure dairy goodness</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#about">Our promise</a>
+        <a href="#product">Milk details</a>
+        <a href="#traceability">Traceability</a>
+        <a class="nav-cta" href="#product">Explore the pack</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="about">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">A better everyday pour</div>
+          <h1>Good milk.<br><span>Clear origins.</span></h1>
+          <p>Welcome to Pragati — a milk information page designed to help you know what is in your pack, where it comes from, and when it is best enjoyed.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#product">View milk information</a>
+            <a class="btn btn-light" href="#traceability">How traceability works</a>
+          </div>
+        </div>
+        <div class="milk-visual" aria-label="Illustration of a Pragati milk bottle">
+          <div class="orb"><div class="bottle"><div class="bottle-label"><strong>pragati</strong><small>FRESH MILK</small></div></div></div>
+          <div class="floating float-one">✓ Quality focused<span>Care at every step</span></div>
+          <div class="floating float-two">🥛 Everyday nutrition<span>Part of a balanced diet</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item"><span class="trust-icon">📍</span> Origin information</div>
+        <div class="trust-item"><span class="trust-icon">🗓️</span> Date transparency</div>
+        <div class="trust-item"><span class="trust-icon">₹</span> Price at a glance</div>
+        <div class="trust-item"><span class="trust-icon">🔎</span> Batch traceability</div>
+      </div>
+    </div>
+
+    <section class="content" id="product">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Know your milk</div>
+          <h2>All the important details, in one place.</h2>
+          <p>Check the pack information below. Replace the sample values with the exact information printed on your milk pouch or carton before publishing.</p>
+        </div>
+        <div class="product-layout">
+          <article class="product-card">
+            <span class="tag">Pragati dairy range</span>
+            <h3>Fresh Milk</h3>
+            <p>Pasteurised milk · Keep refrigerated</p>
+            <div class="price">₹ 30 <small>/ 500 ml pack · demo MRP</small></div>
+            <p>Pack size: 500 ml</p>
+            <div class="product-note">For the freshest experience, follow the storage instructions and consume before the expiry/use-by date printed on the pack.</div>
+          </article>
+
+          <article class="details-card" id="traceability">
+            <div class="details-top">
+              <h3>Product & origin information</h3>
+              <span class="sample-label">Sample data</span>
+            </div>
+            <div class="details-grid">
+              <div class="detail"><label>MRP (Maximum Retail Price)</label><strong>₹ 30.00</strong></div>
+              <div class="detail"><label>Net quantity</label><strong>500 ml</strong></div>
+              <div class="detail"><label>State of origin</label><strong>Haryana</strong></div>
+              <div class="detail"><label>Town / city</label><strong>Karnal</strong></div>
+              <div class="detail"><label>District</label><strong>Karnal</strong></div>
+              <div class="detail"><label>Name of farm / dairy</label><strong>Pragati Dairy Farm (demo)</strong></div>
+              <div class="detail"><label>Date of manufacture</label><strong>15 / 12 / 2026</strong></div>
+              <div class="detail"><label>Date of packaging</label><strong>15 / 12 / 2026</strong></div>
+              <div class="detail"><label>Expiry / use-by date</label><strong>18 / 12 / 2026</strong></div>
+              <div class="detail"><label>Batch / lot number</label><strong>PRG-KNL-151226-01</strong></div>
+              <div class="detail"><label>Milk type</label><strong>Cow milk (demo)</strong></div>
+              <div class="detail"><label>Processing</label><strong>Pasteurised (demo)</strong></div>
+              <div class="detail"><label>FSSAI licence number</label><strong>DEMO ONLY — not a valid licence</strong></div>
+              <div class="detail"><label>Storage instructions</label><strong>Keep refrigerated (as labelled)</strong></div>
+              <div class="detail full"><label>Manufactured / marketed by</label><strong>Pragati Dairy Farm (demo), Karnal, Haryana, India</strong></div>
+              <div class="detail full"><label>Consumer care</label><strong>Demo contact — replace before publication</strong></div>
+            </div>
+            <div class="trace-note">Tip: Keep the batch number and dates consistent with the physical pack. The printed label is the authoritative source for product-specific information.</div>
+          </article>
+        </div>
+
+        <div class="features">
+          <article class="feature"><div class="feature-icon">🐄</div><h3>Know the source</h3><p>Show the farm, dairy collection centre, district, town and state linked to the batch.</p></article>
+          <article class="feature"><div class="feature-icon">🧊</div><h3>Store it safely</h3><p>Follow the refrigeration and handling directions printed by the manufacturer.</p></article>
+          <article class="feature"><div class="feature-icon">📋</div><h3>Check the label</h3><p>MRP, quantity, dates, licence and batch details should match the physical pack.</p></article>
+        </div>
+        <p class="disclaimer">DEMO WEBSITE ONLY — The farm, product, MRP, batch and date details shown here are illustrative sample data, not verified product information. The FSSAI field is deliberately marked as invalid. Do not use this page as a real product label or for sale until every detail is verified and replaced with the manufacturer's approved information.</p>
+      </div>
+    </section>
+
+    <section class="content how">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">From source to home</div>
+          <h2>Milk information you can follow.</h2>
+          <p>A simple traceability journey helps customers understand the key stages behind a milk pack.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><b>01</b><h3>Farm & collection</h3><p>Record the farm or supplier name and the town, district and state where milk is sourced.</p></article>
+          <article class="step"><b>02</b><h3>Processing & packing</h3><p>Record the processing facility, manufacture date, packaging date and batch or lot code.</p></article>
+          <article class="step"><b>03</b><h3>Retail & storage</h3><p>Display the MRP, net quantity, use-by date, storage directions and customer-care contact.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><a class="brand" href="#"><span class="brand-mark">🥛</span><span>pragati<small style="color:#b6d0bf">pure dairy goodness</small></span></a><p>Freshness you can trust. Information you can check.</p></div>
+      <div><a href="#product">Milk information</a> &nbsp; · &nbsp; <a href="#about">Back to top ↑</a><p>© <span id="year"></span> Pragati. All rights reserved.</p></div>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
